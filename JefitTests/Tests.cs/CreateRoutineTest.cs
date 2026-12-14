@@ -16,6 +16,7 @@ namespace JefitTests.Tests.cs
         WorkoutsPage workoutsPage = new WorkoutsPage();
         WelcomeModalWindow welcomeModalWindow = new WelcomeModalWindow();
         RoutineBuilderFormPage routineBuilderFormPage = new RoutineBuilderFormPage();
+        CreateYourCustomRoutineModalWindow createYourCustomRoutineModalWindow = new CreateYourCustomRoutineModalWindow();
 
         [TestCase("yulemona7@gmail.com", "Yulia12345678!")]
         public void LoginAndCreateRoutine(string userName, string password)
@@ -33,8 +34,21 @@ namespace JefitTests.Tests.cs
             myCirclePage.ClickWorkoutsButton();
             Assert.IsTrue(workoutsPage.IsMyPlansLabelDisplayed(),"MyPlansLabel is not displayaed");
             workoutsPage.ClickCreatePlanButton();
+            Thread.Sleep(10000);
+            if (createYourCustomRoutineModalWindow.IsCreateYourCustomRoutineModalWindowDisplayed())
+            {
+                createYourCustomRoutineModalWindow.CloseCreateYourCustomRoutineModalWindow();
+            }
             Assert.IsTrue(routineBuilderFormPage.IsRoutineBuilderLabelDisplayed());
             routineBuilderFormPage.FillRoutineNameField("Routine for Monday");
+            Assert.IsTrue(routineBuilderFormPage.IsRoutineBuilderLabelDisplayed());
+            routineBuilderFormPage.FillRoutineNameField("Routine for Monday");
+            routineBuilderFormPage.ClickSaveButton();
+            Assert.IsTrue(workoutsPage.IsMyPlansLabelDisplayed(), "MyPlansLabel is not displayaed");
+            Assert.IsTrue(workoutsPage.IsRoutineForMondayDisplayed(), "RoutineForMondayLabel is not Displayed");
+            workoutsPage.ClickThreeDotsButton();
+            workoutsPage.ClickDeleteButton();
+            Thread.Sleep(10000);
         }
     }
 }

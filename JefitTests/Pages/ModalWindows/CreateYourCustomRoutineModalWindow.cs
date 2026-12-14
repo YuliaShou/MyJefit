@@ -11,9 +11,30 @@ namespace JefitTests.Pages.ModalWindows
     public class CreateYourCustomRoutineModalWindow
     {
         private By CreateYourCustomRoutineLabelLocator = By.XPath("//h2[text()='Create your custom routine!']");
+        private By TryItOutNowButtonLocator = By.XPath("//button[text()='Try it out now!']");
 
         LabelElement CreateYourCustomRoutineLabel => new LabelElement(CreateYourCustomRoutineLabelLocator);
+        ButtonElement TryItOutNowButton => new ButtonElement(TryItOutNowButtonLocator);
+
+       
+            public bool IsCreateYourCustomRoutineModalWindowDisplayed()
+            {
+                try
+                {
+                    return CreateYourCustomRoutineLabel.IsElementDisplayed();
+                }
+                catch
+                {
+                    return false;
+                }
+            }
+
+            public void CloseCreateYourCustomRoutineModalWindow()
+            {
+               TryItOutNowButton.ClickElement();
+            }
 
 
-    }
+
+        }
 }

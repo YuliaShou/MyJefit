@@ -12,9 +12,15 @@ namespace JefitTests.Pages
     {
         private By MyPlansLabelLocator = By.XPath("//a[text()='My Plans']");
         private By CreatePlanButtonLocator = By.XPath("//button[text()='Create Plan']");
+        private By RoutineForMondayLocator = By.XPath("//p[text()='Routine for Monday']");
+        private By ThreeDotsButtonLocator = By.XPath("//button[text()='...']");
+        private By DeleteButtonLocator = By.XPath("//div[text()='Delete']");
 
         LabelElement MyPlansLabel => new LabelElement(MyPlansLabelLocator);
         ButtonElement CreatePlanButton => new ButtonElement(CreatePlanButtonLocator);
+        LabelElement RoutineForMondayLabel => new LabelElement(RoutineForMondayLocator);
+        ButtonElement ThreeDotsButton => new ButtonElement(ThreeDotsButtonLocator);
+        ButtonElement DeleteButton => new ButtonElement(DeleteButtonLocator);
 
         public bool IsMyPlansLabelDisplayed()
         {
@@ -25,6 +31,20 @@ namespace JefitTests.Pages
         {
             CreatePlanButton.ClickElement();
         }
-        
+
+        public bool IsRoutineForMondayDisplayed()
+        {
+            return RoutineForMondayLabel.IsElementDisplayed();
+        }
+
+        public void ClickThreeDotsButton()
+        {
+            ThreeDotsButton.ClickElement();
+        }
+
+        public void ClickDeleteButton()
+        {
+            DeleteButton.ClickElement();
+        }
     }
 }
