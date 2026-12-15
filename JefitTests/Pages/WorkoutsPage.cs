@@ -46,5 +46,10 @@ namespace JefitTests.Pages
         {
             DeleteButton.ClickElement();
         }
+
+        public bool IsRoutineForMondayNotDisplayed()
+        {
+            return RoutineForMondayLabel.IsElementNotDisplayed();
+        }
     }
 }

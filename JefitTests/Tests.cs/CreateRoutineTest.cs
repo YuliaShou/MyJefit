@@ -17,6 +17,7 @@ namespace JefitTests.Tests.cs
         WelcomeModalWindow welcomeModalWindow = new WelcomeModalWindow();
         RoutineBuilderFormPage routineBuilderFormPage = new RoutineBuilderFormPage();
         CreateYourCustomRoutineModalWindow createYourCustomRoutineModalWindow = new CreateYourCustomRoutineModalWindow();
+        AreYouSureYouWantToDeleteRoutineModalWindow areYouSureYouWantToDeleteRoutineModalWindow = new AreYouSureYouWantToDeleteRoutineModalWindow();
 
         [TestCase("yulemona7@gmail.com", "Yulia12345678!")]
         public void LoginAndCreateRoutine(string userName, string password)
@@ -48,6 +49,10 @@ namespace JefitTests.Tests.cs
             Assert.IsTrue(workoutsPage.IsRoutineForMondayDisplayed(), "RoutineForMondayLabel is not Displayed");
             workoutsPage.ClickThreeDotsButton();
             workoutsPage.ClickDeleteButton();
+            areYouSureYouWantToDeleteRoutineModalWindow.IsAreYouSureYouWantToDeleteRoutineForMondayLabelDisplayed();
+            areYouSureYouWantToDeleteRoutineModalWindow.ClickDeleteButton();
+            Thread.Sleep(10000);
+            Assert.IsTrue(workoutsPage.IsRoutineForMondayNotDisplayed(), "Routine for Monday still displayed");
             Thread.Sleep(10000);
         }
     }

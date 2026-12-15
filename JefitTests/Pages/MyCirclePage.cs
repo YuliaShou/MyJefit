@@ -16,6 +16,7 @@ namespace JefitTests.Pages
         private By TestTextInPostLocator = By.XPath("//p[text()='test']");
         private By JefitLogoButtonLocator = By.XPath("//a[normalize-space()='Jefit']");
         private By WorkoutsButtonLocator = By.XPath("//p[text()='Workouts']");
+        private By ExercisesButtonLocator = By.XPath("//p[text()='Exercises']");
         
         LabelElement MyCircleLabel => new LabelElement(MyCircleLocator);
         ButtonElement CreatePostButton => new ButtonElement(CreatePostButtonLocator);
@@ -23,6 +24,7 @@ namespace JefitTests.Pages
         LabelElement TestTextInPostLabel => new LabelElement(TestTextInPostLocator);
         ButtonElement JefitButton => new ButtonElement(JefitLogoButtonLocator);
         ButtonElement WorkoutsButton => new ButtonElement(WorkoutsButtonLocator);
+        ButtonElement ExercisesButton => new ButtonElement(ExercisesButtonLocator);
 
 
         public bool IsMyCircleLabelDisplayed()
@@ -54,6 +56,11 @@ namespace JefitTests.Pages
         public void ClickWorkoutsButton()
         {
             WorkoutsButton.ClickElement();
+        }
+
+        public void ClickExercisesButton()
+        {
+            ExercisesButton.ClickElement();
         }
     }
 }

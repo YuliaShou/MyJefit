@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace JefitTests.Pages.ModalWindows
 {
-    public class CreateYourCustomRoutineModalWindow
+    public class CreateYourCustomRoutineModalWindow : BasePage
     {
         private By CreateYourCustomRoutineLabelLocator = By.XPath("//h2[text()='Create your custom routine!']");
         private By TryItOutNowButtonLocator = By.XPath("//button[text()='Try it out now!']");
