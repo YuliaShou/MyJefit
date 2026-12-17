@@ -24,9 +24,21 @@ namespace JefitTests.SeleniumFramework
             return Element.Enabled;
         }
 
+        //public bool IsElementDisplayed()
+        //{
+           // return Element.Displayed;
+        //}
+
         public bool IsElementDisplayed()
         {
-            return Element.Displayed;
+            try
+            {
+                return Wait.Until(driver => driver.FindElement(Locator).Displayed);
+            }
+            catch (WebDriverTimeoutException)
+            {
+                return false;
+            }
         }
 
         public bool IsElementNotDisplayed()

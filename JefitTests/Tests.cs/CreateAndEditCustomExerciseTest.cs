@@ -16,6 +16,8 @@ namespace JefitTests.Tests.cs
         WelcomeModalWindow welcomeModalWindow = new WelcomeModalWindow();
         ExercisesPage exercisesPage = new ExercisesPage();
         CreateCustomExerciseModalWindow createCustomExerciseModalWindow = new CreateCustomExerciseModalWindow();
+        CookieBannerModalWindow cookieBannerModalWindow = new CookieBannerModalWindow();
+        EditCustomExerciseModalWindow editCustomExerciseModalWindow = new EditCustomExerciseModalWindow();
 
         [TestCase("yulemona7@gmail.com", "Yulia12345678!")]
         public void CreateAndEditCustomExercise(string userName, string password)
@@ -28,13 +30,32 @@ namespace JefitTests.Tests.cs
             loginPage.FillPasswordField(password);
             loginPage.ClickLoginButton();
             Assert.IsTrue(myCirclePage.IsMyCircleLabelDisplayed(), "MyCircleLabel is not displayed");
+            if (cookieBannerModalWindow.IsCookieBannerDisplayed())
+            {
+                cookieBannerModalWindow.CloseCookieBanner();
+            }
             welcomeModalWindow.IsWelcomeLabelDisplayed();
             welcomeModalWindow.ClickContinueButton();
             myCirclePage.ClickExercisesButton();
             Assert.IsTrue(exercisesPage.IsCustomExercisesLabelDisplayed(), "CustomExercisesLabel is not displayed");
             exercisesPage.ClickCreateCustomExerciseButton();
-            Thread.Sleep(10000);
+            Thread.Sleep(5000);
             Assert.IsTrue(createCustomExerciseModalWindow.IsCreateCustomExerciseFormLabelDisplayed(), "CreateCustomExerciseFormLabel is not displayed");
+            createCustomExerciseModalWindow.FillExerciseTitleField("Test Exercise");
+            createCustomExerciseModalWindow.SelectMuscleGroup("Biceps");
+            createCustomExerciseModalWindow.SelectRecordingType("Cardio");
+            createCustomExerciseModalWindow.SelectEquipment("Tricep Rope");
+            createCustomExerciseModalWindow.FillExerciseInstructionField("Test Instruction");
+            createCustomExerciseModalWindow.ClickSaveExerciseButton();
+            Assert.IsTrue(exercisesPage.IsCustomExercisesLabelDisplayed(), "CustomExercisesLabel is not displayed");
+            Assert.IsTrue(exercisesPage.IsTestExerciseLabelDisplayed(), "Test Exercise is not displayed");
+            exercisesPage.ClickThreeDotsMenuButton();
+            exercisesPage.ClickEditExerciseButton();
+            Assert.IsTrue(editCustomExerciseModalWindow.IsEditCustomExerciseLabelDisplayed(), "Edit Custom Exercise is not displayed");
+            editCustomExerciseModalWindow.EditTitleExerciseField("Edited Exercise");
+            editCustomExerciseModalWindow.ClickSaveExerciseButton();
+            exercisesPage.IsEditedExerciseLabelDisplayed();
+            Thread.Sleep(10000);
             
         }
     }
