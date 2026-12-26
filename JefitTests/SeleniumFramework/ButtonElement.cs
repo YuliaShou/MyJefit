@@ -1,5 +1,4 @@
-﻿using JefitTests.SeleniumFramework;
-using OpenQA.Selenium;
+﻿using OpenQA.Selenium;
 
 namespace JefitTests.SeleniumFramework
 {

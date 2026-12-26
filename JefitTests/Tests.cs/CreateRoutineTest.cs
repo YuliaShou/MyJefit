@@ -1,10 +1,5 @@
 ﻿using JefitTests.Pages;
 using JefitTests.Pages.ModalWindows;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace JefitTests.Tests.cs
 {
@@ -17,16 +12,17 @@ namespace JefitTests.Tests.cs
         WelcomeModalWindow welcomeModalWindow = new WelcomeModalWindow();
         RoutineBuilderFormPage routineBuilderFormPage = new RoutineBuilderFormPage();
         CreateYourCustomRoutineModalWindow createYourCustomRoutineModalWindow = new CreateYourCustomRoutineModalWindow();
+        AreYouSureYouWantToDeleteRoutineModalWindow areYouSureYouWantToDeleteRoutineModalWindow = new AreYouSureYouWantToDeleteRoutineModalWindow();
 
-        [TestCase("yulemona7@gmail.com", "Yulia12345678!")]
-        public void LoginAndCreateRoutine(string userName, string password)
+        [Test]
+        public void LoginAndCreateRoutine()
         {
             startPage.ClickLoginButton();
             string textFromLoginPageLabel = loginPage.GetTextFromLoginPageLabel();
             string expectedText = "Log In";
             Assert.AreEqual(expectedText, textFromLoginPageLabel, "Text are not Equal");
-            loginPage.FillLoginField(userName);
-            loginPage.FillPasswordField(password);
+            loginPage.FillLoginField("yulemona7@gmail.com");
+            loginPage.FillPasswordField("Yulia12345678!");
             loginPage.ClickLoginButton();
             Assert.IsTrue(myCirclePage.IsMyCircleLabelDisplayed());
             welcomeModalWindow.IsWelcomeLabelDisplayed();
@@ -34,7 +30,6 @@ namespace JefitTests.Tests.cs
             myCirclePage.ClickWorkoutsButton();
             Assert.IsTrue(workoutsPage.IsMyPlansLabelDisplayed(),"MyPlansLabel is not displayaed");
             workoutsPage.ClickCreatePlanButton();
-            Thread.Sleep(10000);
             if (createYourCustomRoutineModalWindow.IsCreateYourCustomRoutineModalWindowDisplayed())
             {
                 createYourCustomRoutineModalWindow.CloseCreateYourCustomRoutineModalWindow();
@@ -48,7 +43,9 @@ namespace JefitTests.Tests.cs
             Assert.IsTrue(workoutsPage.IsRoutineForMondayDisplayed(), "RoutineForMondayLabel is not Displayed");
             workoutsPage.ClickThreeDotsButton();
             workoutsPage.ClickDeleteButton();
-            Thread.Sleep(10000);
+            areYouSureYouWantToDeleteRoutineModalWindow.IsAreYouSureYouWantToDeleteRoutineForMondayLabelDisplayed();
+            areYouSureYouWantToDeleteRoutineModalWindow.ClickDeleteButton();
+            Assert.IsTrue(workoutsPage.IsRoutineForMondayNotDisplayed(), "Routine for Monday still displayed");
         }
     }
 }

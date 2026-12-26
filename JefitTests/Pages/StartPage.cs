@@ -1,12 +1,5 @@
 ﻿using JefitTests.Utils;
-using Microsoft.VisualStudio.TestPlatform.ObjectModel;
 using OpenQA.Selenium;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
 using JefitTests.Resources;
 using JefitTests.SeleniumFramework;
 

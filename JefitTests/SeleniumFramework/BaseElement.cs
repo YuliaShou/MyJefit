@@ -7,8 +7,8 @@ namespace JefitTests.SeleniumFramework
 {
     public class BaseElement
     {
-        protected IWebDriver Driver = BrowserUtils.Driver;
-        protected By Locator;
+        public IWebDriver Driver = BrowserUtils.Driver;
+        public By Locator;
         protected WebDriverWait Wait;
 
         public BaseElement(By locator, int timeOutSeconds = 10)
@@ -26,7 +26,30 @@ namespace JefitTests.SeleniumFramework
 
         public bool IsElementDisplayed()
         {
-            return Element.Displayed;
+            try
+            {
+                return Wait.Until(driver => driver.FindElement(Locator).Displayed);
+            }
+            catch (WebDriverTimeoutException)
+            {
+                return false;
+            }
+        }
+
+        public bool IsElementAbsent()
+        {
+            /*try
+            {
+                return Wait.Until(ExpectedConditions.InvisibilityOfElementLocated(Locator));
+            }
+            catch (WebDriverTimeoutException)
+            {
+                return false;
+            }*/
+            
+        
+            return WaitUtils.WaitForInvisible(this);
+        
         }
 
         public bool IsElementNotDisplayed()
@@ -66,6 +89,13 @@ namespace JefitTests.SeleniumFramework
         {
             return Elements.Count;
         }
+
+        public void SetupTextWithKeysCombination(string text)
+        {
+            Element.Click();
+            Element.SendKeys(Keys.Control + "a");
+            Element.SendKeys(text);
+            Element.SendKeys(Keys.Enter);
+        }
     }
 }
-
