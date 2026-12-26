@@ -1,10 +1,6 @@
 ﻿using JefitTests.SeleniumFramework;
+using JefitTests.Utils;
 using OpenQA.Selenium;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace JefitTests.Pages.ModalWindows
 {
@@ -28,6 +24,7 @@ namespace JefitTests.Pages.ModalWindows
 
         public bool IsCreateCustomExerciseFormLabelDisplayed()
         {
+            WaitUtils.WaitForVisible(CreateCustomExerciseFormLabel);
             return CreateCustomExerciseFormLabel.IsElementDisplayed();
         }
 
@@ -58,7 +55,8 @@ namespace JefitTests.Pages.ModalWindows
 
         public void ClickSaveExerciseButton()
         {
-            SaveExerciseButton.ClickElement();
+            IJavaScriptExecutor js = (IJavaScriptExecutor)driver;
+            js.ExecuteScript("arguments[0].click();", SaveExerciseButton.Element);
         }
     }
 }

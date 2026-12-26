@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using JefitTests.SeleniumFramework;
+﻿using JefitTests.SeleniumFramework;
 using OpenQA.Selenium;
 
 namespace JefitTests.Pages
@@ -17,6 +12,11 @@ namespace JefitTests.Pages
         private By JefitLogoButtonLocator = By.XPath("//a[normalize-space()='Jefit']");
         private By WorkoutsButtonLocator = By.XPath("//p[text()='Workouts']");
         private By ExercisesButtonLocator = By.XPath("//p[text()='Exercises']");
+        private By SettingsButtonLocator = By.XPath("//p[text()='Settings']");
+        private By CommentButtonLocator = By.XPath("//button[text()='Comment']");
+        private By CommentFieldLocator = By.XPath("//textarea[@placeholder='Write a comment']");
+        private By SendButtonLocator = By.XPath("//button[text()='Send']");
+        private By TestCommentLocator = By.XPath("//p[text()='Test Comment']");
         
         LabelElement MyCircleLabel => new LabelElement(MyCircleLocator);
         ButtonElement CreatePostButton => new ButtonElement(CreatePostButtonLocator);
@@ -25,7 +25,11 @@ namespace JefitTests.Pages
         ButtonElement JefitButton => new ButtonElement(JefitLogoButtonLocator);
         ButtonElement WorkoutsButton => new ButtonElement(WorkoutsButtonLocator);
         ButtonElement ExercisesButton => new ButtonElement(ExercisesButtonLocator);
-
+        ButtonElement SettingsButton => new ButtonElement(SettingsButtonLocator);
+        ButtonElement CommentButton => new ButtonElement(CommentButtonLocator);
+        FieldElement CommentField => new FieldElement(CommentFieldLocator);
+        ButtonElement SendButton => new ButtonElement(SendButtonLocator);
+        LabelElement TestCommentLabel => new LabelElement(TestCommentLocator);
 
         public bool IsMyCircleLabelDisplayed()
         {
@@ -61,6 +65,31 @@ namespace JefitTests.Pages
         public void ClickExercisesButton()
         {
             ExercisesButton.ClickElement();
+        }
+
+        public void ClickSettingsButton()
+        {
+            SettingsButton.ClickElement();
+        }
+
+        public void ClickCommentButton()
+        {
+            CommentButton.ClickElement();
+        }
+
+        public void FillCommentField(string comment)
+        {
+            CommentField.SetUpTextWithoutClear(comment); 
+        }
+
+        public void ClickSendButton()
+        { 
+            SendButton.ClickElement();
+        }
+
+        public bool IsTestCommentLabelDisplayed() 
+        { 
+            return TestCommentLabel.IsElementDisplayed();
         }
     }
 }

@@ -1,10 +1,5 @@
 ﻿using JefitTests.SeleniumFramework;
 using OpenQA.Selenium;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace JefitTests.Pages
 {
@@ -16,6 +11,9 @@ namespace JefitTests.Pages
         private By ThreeDotsMenuButtonLocator = By.XPath("//p[text()='Test Exercise']/../..//button");
         private By EditExerciseButtonLocator = By.XPath("//button[@role='menuitem' and normalize-space()='Edit Exercise']");
         private By EditedExerciseLabelLocator = By.XPath("//p[text()='Edited Exercise']");
+        private By EditedExerciseThreeDotsButtonLocator = By.XPath("//p[text()='Edited Exercise']/../..//button");
+        private By DeleteExerciseButtonLocator = By.XPath("//button[@role='menuitem' and normalize-space()='Delete']");
+        private By ConfirmDeleteButtonLocator = By.XPath("//div[@role='dialog']//button[normalize-space()='Delete']");
 
         LabelElement CustomExercisesLabel => new LabelElement(CustomExercisesLabelLocator);
         ButtonElement CreateCustomExerciseButton => new ButtonElement(CreateCustomExerciseLocator);
@@ -23,6 +21,9 @@ namespace JefitTests.Pages
         ButtonElement ThreeDotsMenuButton => new ButtonElement(ThreeDotsMenuButtonLocator);
         ButtonElement EditExerciseButton => new ButtonElement(EditExerciseButtonLocator);
         LabelElement EditedExerciseLabel => new LabelElement(EditedExerciseLabelLocator);
+        ButtonElement EditedExerciseThreeDotsButton => new ButtonElement(EditedExerciseThreeDotsButtonLocator);
+        ButtonElement DeleteExerciseButton => new ButtonElement(DeleteExerciseButtonLocator);
+        ButtonElement ConfirmDeleteButton => new ButtonElement(ConfirmDeleteButtonLocator);
 
         public bool IsCustomExercisesLabelDisplayed()
         {
@@ -52,6 +53,13 @@ namespace JefitTests.Pages
         public bool IsEditedExerciseLabelDisplayed()
         {
             return EditedExerciseLabel.IsElementDisplayed();
+        }
+
+        public void DeleteEditedExercise()
+        {
+            EditedExerciseThreeDotsButton.ClickElement();
+            DeleteExerciseButton.ClickElement();
+            ConfirmDeleteButton.ClickElement();
         }
     }
 }

@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using JefitTests.Pages;
+﻿using JefitTests.Pages;
 using JefitTests.Pages.ModalWindows;
-using JefitTests.SeleniumFramework;
-using OpenQA.Selenium;
 
 namespace JefitTests.Tests.cs
 {
@@ -18,15 +11,15 @@ namespace JefitTests.Tests.cs
         ModalWindowOnProfilePage modalWindowOnProfilePage = new ModalWindowOnProfilePage();
         WelcomeModalWindow welcomeModalWindow = new WelcomeModalWindow();
 
-        [TestCase("yulemona7@gmail.com", "Yulia12345678!")]
-        public void FillRightLoginFormAndCreatePost(string userName, string password)
+        [Test]
+        public void FillRightLoginFormAndCreatePost()
         {
             startPage.ClickLoginButton();
             string textFromLoginPageLabel = loginPage.GetTextFromLoginPageLabel();
             string expectedText = "Log In";
             Assert.AreEqual(expectedText, textFromLoginPageLabel, "Text are not Equal");
-            loginPage.FillLoginField(userName);
-            loginPage.FillPasswordField(password);
+            loginPage.FillLoginField("yulemona7@gmail.com");
+            loginPage.FillPasswordField("Yulia12345678!");
             loginPage.ClickLoginButton();
             Assert.IsTrue(myCirclePage.IsMyCircleLabelDisplayed());
             myCirclePage.ClickCreatePostButton();
@@ -44,13 +37,12 @@ namespace JefitTests.Tests.cs
             string textFromLoginPageLabel2 = loginPage.GetTextFromLoginPageLabel();
             string expectedText2 = "Log In";
             Assert.AreEqual(expectedText, textFromLoginPageLabel, "Text are not Equal");
-            loginPage.FillLoginField(userName);
-            loginPage.FillPasswordField(password);
+            loginPage.FillLoginField("yulemona7@gmail.com");
+            loginPage.FillPasswordField("Yulia12345678!");
             loginPage.ClickLoginButton();
             Assert.IsTrue(myCirclePage.IsMyCircleLabelDisplayed());
             myCirclePage.IsProfileNameInPostDisplayed();
             myCirclePage.IsTestTextInPostDisplayed();
-            Thread.Sleep(3000);
         }
     }
 }

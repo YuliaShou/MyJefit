@@ -1,14 +1,9 @@
 ﻿using JefitTests.SeleniumFramework;
 using OpenQA.Selenium;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace JefitTests.Pages.ModalWindows
 {
-    public class EditCustomExerciseModalWindow
+    public class EditCustomExerciseModalWindow:BasePage
     {
         private By EditCustomExerciseLabelLocator = By.XPath("//h2[normalize-space()='Edit Custom Exercise']");
 
@@ -31,7 +26,8 @@ namespace JefitTests.Pages.ModalWindows
 
         public void ClickSaveExerciseButton()
         {
-            SaveExerciseButton.ClickElement();
+            IJavaScriptExecutor js = (IJavaScriptExecutor)driver;
+            js.ExecuteScript("arguments[0].click();", SaveExerciseButton.Element);
         }
     }
 }

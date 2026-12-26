@@ -1,10 +1,5 @@
 ﻿using JefitTests.Pages;
 using JefitTests.Pages.ModalWindows;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace JefitTests.Tests.cs
 {
@@ -19,27 +14,30 @@ namespace JefitTests.Tests.cs
         CookieBannerModalWindow cookieBannerModalWindow = new CookieBannerModalWindow();
         EditCustomExerciseModalWindow editCustomExerciseModalWindow = new EditCustomExerciseModalWindow();
 
-        [TestCase("yulemona7@gmail.com", "Yulia12345678!")]
-        public void CreateAndEditCustomExercise(string userName, string password)
+        [Test]
+        public void CreateAndEditCustomExercise()
         {
             startPage.ClickLoginButton();
             string textFromLoginPageLabel = loginPage.GetTextFromLoginPageLabel();
             string expectedText = "Log In";
             Assert.AreEqual(expectedText, textFromLoginPageLabel, "Text are not Equal");
-            loginPage.FillLoginField(userName);
-            loginPage.FillPasswordField(password);
+            loginPage.FillLoginField("yulemona7@gmail.com");
+            loginPage.FillPasswordField("Yulia12345678!");
             loginPage.ClickLoginButton();
             Assert.IsTrue(myCirclePage.IsMyCircleLabelDisplayed(), "MyCircleLabel is not displayed");
+            if (welcomeModalWindow.IsWelcomeLabelDisplayed())
+            {
+                welcomeModalWindow.ClickContinueButton();
+            }
+
             if (cookieBannerModalWindow.IsCookieBannerDisplayed())
             {
                 cookieBannerModalWindow.CloseCookieBanner();
+                Assert.IsTrue(cookieBannerModalWindow.IsCookieBannerNotDisplayed(), "Cookie banner did not close");
             }
-            welcomeModalWindow.IsWelcomeLabelDisplayed();
-            welcomeModalWindow.ClickContinueButton();
             myCirclePage.ClickExercisesButton();
             Assert.IsTrue(exercisesPage.IsCustomExercisesLabelDisplayed(), "CustomExercisesLabel is not displayed");
             exercisesPage.ClickCreateCustomExerciseButton();
-            Thread.Sleep(5000);
             Assert.IsTrue(createCustomExerciseModalWindow.IsCreateCustomExerciseFormLabelDisplayed(), "CreateCustomExerciseFormLabel is not displayed");
             createCustomExerciseModalWindow.FillExerciseTitleField("Test Exercise");
             createCustomExerciseModalWindow.SelectMuscleGroup("Biceps");
@@ -55,8 +53,15 @@ namespace JefitTests.Tests.cs
             editCustomExerciseModalWindow.EditTitleExerciseField("Edited Exercise");
             editCustomExerciseModalWindow.ClickSaveExerciseButton();
             exercisesPage.IsEditedExerciseLabelDisplayed();
-            Thread.Sleep(10000);
-            
+        }
+
+        [TearDown]
+        public void CleanUpExercise()
+        {
+            if (exercisesPage.IsEditedExerciseLabelDisplayed())
+            {
+                exercisesPage.DeleteEditedExercise();
+            }
         }
     }
 }
